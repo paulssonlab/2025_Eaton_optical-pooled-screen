@@ -1,0 +1,1694 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job counts:
+	count	jobs
+	1	madakaconsensus
+	1
+
+[Fri Sep 18 17:55:31 2026]
+rule madakaconsensus:
+    input: /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246
+    output: /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/alignment/subsample=0/chunk_246, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/completed.txt
+    jobid: 0
+    wildcards: subsample=0, chunk=chunk_246
+    resources: partition=short, time=180, mem=500, cpus=1, ntasks=1, optflags=
+
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:55:43 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmps_soco7i.
+[17:55:45 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp05yfqgh3.
+[17:55:47 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpo9zla4zn.
+[17:55:47 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpd6jjc3e1.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12300.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12300.fasta.map-ont.mmi
+[M::mm_idx_gen::0.004*0.41] collected minimizers
+[M::mm_idx_gen::0.005*0.45] sorted minimizers
+[M::main::0.005*0.53] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.005*0.53] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12300.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12300.fasta
+[M::main] Real time: 0.007 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.68] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.69] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.69] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.086*0.92] mapped 392 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12300.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12300.fastq
+[M::main] Real time: 0.087 sec; CPU: 0.080 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[17:55:49 - Predict] Processing region(s): group_12300:0-986
+[17:55:49 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:55:49 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:55:50 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:55:50 - MdlStrTGZ] loading weights from /tmp/tmpioz52geu/model/weights.pt
+[17:55:50 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpioz52geu.
+[17:55:50 - Predict] Model device: cpu
+[17:55:50 - Predict] Running prediction at full precision
+[17:55:50 - Predict] Processing 1 short region(s).
+[17:55:50 - PWorker] Running inference for 0.0M draft bases.
+[17:55:50 - PWorker] Processed 1 batches
+[17:55:50 - PWorker] All done, 0 remainder regions.
+[17:55:50 - Predict] Finished processing all regions.
+[17:55:52 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12300/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.40] collected minimizers
+[M::mm_idx_gen::0.002*1.31] sorted minimizers
+[M::main::0.002*1.31] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.30] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.29] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.003*0.86] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12300.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12300/consensus.fasta
+[M::main] Real time: 0.004 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:56:00 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpk5j426r5.
+[17:56:02 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp5u84_mod.
+[17:56:04 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpo1mip7va.
+[17:56:04 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmprip3630k.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12301.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12301.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.66] collected minimizers
+[M::mm_idx_gen::0.003*0.69] sorted minimizers
+[M::main::0.004*0.75] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.75] distinct minimizers: 166 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.940; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12301.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12301.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.62] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.63] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.63] distinct minimizers: 166 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.940; total length: 986
+[M::worker_pipeline::0.197*0.97] mapped 963 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12301.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12301.fastq
+[M::main] Real time: 0.198 sec; CPU: 0.192 sec; Peak RSS: 0.005 GB
+Running medaka inference
+[17:56:06 - Predict] Processing region(s): group_12301:0-986
+[17:56:06 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:56:06 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:56:07 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:56:07 - MdlStrTGZ] loading weights from /tmp/tmpa1ilkgsv/model/weights.pt
+[17:56:07 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpa1ilkgsv.
+[17:56:07 - Predict] Model device: cpu
+[17:56:07 - Predict] Running prediction at full precision
+[17:56:07 - Predict] Processing 1 short region(s).
+[17:56:07 - PWorker] Running inference for 0.0M draft bases.
+[17:56:07 - PWorker] Processed 1 batches
+[17:56:07 - PWorker] All done, 0 remainder regions.
+[17:56:07 - Predict] Finished processing all regions.
+[17:56:09 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12301/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.69] collected minimizers
+[M::mm_idx_gen::0.002*1.52] sorted minimizers
+[M::main::0.002*1.52] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.51] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.49] distinct minimizers: 166 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.940; total length: 986
+[M::worker_pipeline::0.003*1.13] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12301.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12301/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:56:16 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpybtkx2lq.
+[17:56:18 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp0hpanypb.
+[17:56:20 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp3e5aqkkr.
+[17:56:20 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpa0xf3ws5.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12302.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12302.fasta.map-ont.mmi
+[M::mm_idx_gen::0.004*0.57] collected minimizers
+[M::mm_idx_gen::0.004*0.61] sorted minimizers
+[M::main::0.005*0.67] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.005*0.68] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12302.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12302.fasta
+[M::main] Real time: 0.007 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.61] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.62] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.62] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.330*0.95] mapped 1598 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12302.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12302.fastq
+[M::main] Real time: 0.333 sec; CPU: 0.316 sec; Peak RSS: 0.006 GB
+Running medaka inference
+[17:56:22 - Predict] Processing region(s): group_12302:0-986
+[17:56:22 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:56:22 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:56:23 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:56:23 - MdlStrTGZ] loading weights from /tmp/tmpte225km1/model/weights.pt
+[17:56:23 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpte225km1.
+[17:56:23 - Predict] Model device: cpu
+[17:56:23 - Predict] Running prediction at full precision
+[17:56:23 - Predict] Processing 1 short region(s).
+[17:56:23 - PWorker] Running inference for 0.0M draft bases.
+[17:56:23 - PWorker] Processed 1 batches
+[17:56:23 - PWorker] All done, 0 remainder regions.
+[17:56:23 - Predict] Finished processing all regions.
+[17:56:25 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12302/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.49] collected minimizers
+[M::mm_idx_gen::0.002*1.39] sorted minimizers
+[M::main::0.002*1.38] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.38] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.37] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.003*1.06] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12302.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12302/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.005 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:56:33 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpltcbkmq5.
+[17:56:35 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp7dz0i2e_.
+[17:56:37 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpxp45ay3v.
+[17:56:37 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp8enr244p.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12303.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12303.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.70] collected minimizers
+[M::mm_idx_gen::0.003*0.73] sorted minimizers
+[M::main::0.004*0.77] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.78] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12303.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12303.fasta
+[M::main] Real time: 0.005 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.003*0.75] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.65] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.65] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::worker_pipeline::0.247*0.95] mapped 1179 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12303.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12303.fastq
+[M::main] Real time: 0.248 sec; CPU: 0.234 sec; Peak RSS: 0.005 GB
+Running medaka inference
+[17:56:39 - Predict] Processing region(s): group_12303:0-986
+[17:56:39 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:56:39 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:56:40 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:56:40 - MdlStrTGZ] loading weights from /tmp/tmps02mddkk/model/weights.pt
+[17:56:40 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmps02mddkk.
+[17:56:40 - Predict] Model device: cpu
+[17:56:40 - Predict] Running prediction at full precision
+[17:56:40 - Predict] Processing 1 short region(s).
+[17:56:40 - PWorker] Running inference for 0.0M draft bases.
+[17:56:40 - PWorker] Processed 1 batches
+[17:56:40 - PWorker] All done, 0 remainder regions.
+[17:56:40 - Predict] Finished processing all regions.
+[17:56:41 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12303/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.74] collected minimizers
+[M::mm_idx_gen::0.002*1.56] sorted minimizers
+[M::main::0.002*1.55] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.54] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.52] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::worker_pipeline::0.003*1.18] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12303.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12303/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:56:49 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpnn7a8skm.
+[17:56:51 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmptsg34h5j.
+[17:56:53 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpx7txzoy3.
+[17:56:53 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpkc19qidg.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12304.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12304.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.63] collected minimizers
+[M::mm_idx_gen::0.003*0.66] sorted minimizers
+[M::main::0.004*0.72] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.73] distinct minimizers: 163 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.049; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12304.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12304.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.002*1.00] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.003*1.00] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.003*1.00] distinct minimizers: 163 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.049; total length: 986
+[M::worker_pipeline::0.144*0.98] mapped 716 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12304.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12304.fastq
+[M::main] Real time: 0.146 sec; CPU: 0.142 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[17:56:55 - Predict] Processing region(s): group_12304:0-986
+[17:56:55 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:56:55 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:56:56 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:56:56 - MdlStrTGZ] loading weights from /tmp/tmp9uf_zerd/model/weights.pt
+[17:56:56 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp9uf_zerd.
+[17:56:56 - Predict] Model device: cpu
+[17:56:56 - Predict] Running prediction at full precision
+[17:56:56 - Predict] Processing 1 short region(s).
+[17:56:56 - PWorker] Running inference for 0.0M draft bases.
+[17:56:56 - PWorker] Processed 1 batches
+[17:56:56 - PWorker] All done, 0 remainder regions.
+[17:56:56 - Predict] Finished processing all regions.
+[17:56:58 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12304/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.68] collected minimizers
+[M::mm_idx_gen::0.002*1.52] sorted minimizers
+[M::main::0.002*1.52] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.51] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.49] distinct minimizers: 163 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.049; total length: 986
+[M::worker_pipeline::0.003*1.16] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12304.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12304/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:57:05 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpl1spovbx.
+[17:57:07 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpfdljomza.
+[17:57:09 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp2zttfz0n.
+[17:57:09 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp2jfwza0e.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12305.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12305.fasta.map-ont.mmi
+[M::mm_idx_gen::0.007*0.27] collected minimizers
+[M::mm_idx_gen::0.007*0.31] sorted minimizers
+[M::main::0.008*0.37] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.008*0.38] distinct minimizers: 170 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.800; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12305.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12305.fasta
+[M::main] Real time: 0.016 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.65] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.66] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.66] distinct minimizers: 170 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.800; total length: 986
+[M::worker_pipeline::0.077*0.95] mapped 355 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12305.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12305.fastq
+[M::main] Real time: 0.078 sec; CPU: 0.074 sec; Peak RSS: 0.006 GB
+Running medaka inference
+[17:57:11 - Predict] Processing region(s): group_12305:0-986
+[17:57:11 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:57:11 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:57:12 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:57:12 - MdlStrTGZ] loading weights from /tmp/tmp9x0dgnl0/model/weights.pt
+[17:57:12 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp9x0dgnl0.
+[17:57:12 - Predict] Model device: cpu
+[17:57:12 - Predict] Running prediction at full precision
+[17:57:12 - Predict] Processing 1 short region(s).
+[17:57:12 - PWorker] Running inference for 0.0M draft bases.
+[17:57:12 - PWorker] Processed 1 batches
+[17:57:12 - PWorker] All done, 0 remainder regions.
+[17:57:12 - Predict] Finished processing all regions.
+[17:57:14 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12305/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.45] collected minimizers
+[M::mm_idx_gen::0.002*1.35] sorted minimizers
+[M::main::0.002*1.34] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.34] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.32] distinct minimizers: 170 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.800; total length: 986
+[M::worker_pipeline::0.003*1.04] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12305.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12305/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:57:22 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpjk4nhodp.
+[17:57:24 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp2fiw4tew.
+[17:57:25 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpgnznfy2x.
+[17:57:25 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp7l4_u9xv.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12306.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12306.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.61] collected minimizers
+[M::mm_idx_gen::0.004*0.64] sorted minimizers
+[M::main::0.004*0.71] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.71] distinct minimizers: 170 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.800; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12306.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12306.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+[M::main::0.003*0.78] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.78] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.78] distinct minimizers: 170 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.800; total length: 986
+[M::worker_pipeline::0.316*0.96] mapped 1535 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12306.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12306.fastq
+[M::main] Real time: 0.317 sec; CPU: 0.303 sec; Peak RSS: 0.008 GB
+Running medaka inference
+[17:57:28 - Predict] Processing region(s): group_12306:0-986
+[17:57:28 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:57:28 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:57:29 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:57:29 - MdlStrTGZ] loading weights from /tmp/tmpanrwsfik/model/weights.pt
+[17:57:29 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpanrwsfik.
+[17:57:29 - Predict] Model device: cpu
+[17:57:29 - Predict] Running prediction at full precision
+[17:57:29 - Predict] Processing 1 short region(s).
+[17:57:29 - PWorker] Running inference for 0.0M draft bases.
+[17:57:29 - PWorker] Processed 1 batches
+[17:57:29 - PWorker] All done, 0 remainder regions.
+[17:57:29 - Predict] Finished processing all regions.
+[17:57:31 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12306/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.002*1.06] collected minimizers
+[M::mm_idx_gen::0.002*1.05] sorted minimizers
+[M::main::0.002*1.05] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.04] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.04] distinct minimizers: 170 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.800; total length: 986
+[M::worker_pipeline::0.004*0.83] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12306.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12306/consensus.fasta
+[M::main] Real time: 0.004 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:57:39 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpnwng1nfb.
+[17:57:42 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpskwiokv7.
+[17:57:44 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmph4nsu39c.
+[17:57:44 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpxb9rgzuq.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12307.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12307.fasta.map-ont.mmi
+[M::mm_idx_gen::0.013*0.15] collected minimizers
+[M::mm_idx_gen::0.014*0.17] sorted minimizers
+[M::main::0.014*0.22] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.014*0.22] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12307.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12307.fasta
+[M::main] Real time: 0.017 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.008*0.29] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.008*0.30] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.009*0.30] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.256*0.90] mapped 1162 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12307.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12307.fastq
+[M::main] Real time: 0.258 sec; CPU: 0.230 sec; Peak RSS: 0.005 GB
+Running medaka inference
+[17:57:47 - Predict] Processing region(s): group_12307:0-986
+[17:57:47 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:57:47 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:57:48 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:57:48 - MdlStrTGZ] loading weights from /tmp/tmpdigb5dun/model/weights.pt
+[17:57:48 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpdigb5dun.
+[17:57:48 - Predict] Model device: cpu
+[17:57:48 - Predict] Running prediction at full precision
+[17:57:48 - Predict] Processing 1 short region(s).
+[17:57:48 - PWorker] Running inference for 0.0M draft bases.
+[17:57:48 - PWorker] Processed 1 batches
+[17:57:48 - PWorker] All done, 0 remainder regions.
+[17:57:48 - Predict] Finished processing all regions.
+[17:57:50 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12307/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.69] collected minimizers
+[M::mm_idx_gen::0.002*1.52] sorted minimizers
+[M::main::0.002*1.51] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.50] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.49] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.003*1.12] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12307.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12307/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.005 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:57:58 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpwc3rdk5s.
+[17:58:00 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp5kle05d6.
+[17:58:01 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpt7lmkotc.
+[17:58:01 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpwadrm_px.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12308.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12308.fasta.map-ont.mmi
+[M::mm_idx_gen::0.004*0.54] collected minimizers
+[M::mm_idx_gen::0.004*0.58] sorted minimizers
+[M::main::0.005*0.65] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.005*0.65] distinct minimizers: 167 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.904; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12308.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12308.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.003*0.72] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.73] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.73] distinct minimizers: 167 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.904; total length: 986
+[M::worker_pipeline::0.127*0.97] mapped 617 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12308.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12308.fastq
+[M::main] Real time: 0.129 sec; CPU: 0.124 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[17:58:04 - Predict] Processing region(s): group_12308:0-986
+[17:58:04 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:58:04 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:58:05 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:58:05 - MdlStrTGZ] loading weights from /tmp/tmppc3lkdpi/model/weights.pt
+[17:58:05 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmppc3lkdpi.
+[17:58:05 - Predict] Model device: cpu
+[17:58:05 - Predict] Running prediction at full precision
+[17:58:05 - Predict] Processing 1 short region(s).
+[17:58:05 - PWorker] Running inference for 0.0M draft bases.
+[17:58:05 - PWorker] Processed 1 batches
+[17:58:05 - PWorker] All done, 0 remainder regions.
+[17:58:05 - Predict] Finished processing all regions.
+[17:58:07 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12308/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.57] collected minimizers
+[M::mm_idx_gen::0.002*1.44] sorted minimizers
+[M::main::0.002*1.44] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.43] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.42] distinct minimizers: 167 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.904; total length: 986
+[M::worker_pipeline::0.003*1.06] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12308.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12308/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:58:14 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpuijml70j.
+[17:58:16 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp481gx_80.
+[17:58:18 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp5giolfr0.
+[17:58:18 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpgeqdnope.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12309.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12309.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.73] collected minimizers
+[M::mm_idx_gen::0.003*0.76] sorted minimizers
+[M::main::0.004*0.78] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.78] distinct minimizers: 165 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.976; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12309.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12309.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.71] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.72] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.72] distinct minimizers: 165 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.976; total length: 986
+[M::worker_pipeline::0.382*0.94] mapped 1809 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12309.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12309.fastq
+[M::main] Real time: 0.383 sec; CPU: 0.360 sec; Peak RSS: 0.007 GB
+Running medaka inference
+[17:58:20 - Predict] Processing region(s): group_12309:0-986
+[17:58:20 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:58:21 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:58:21 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:58:21 - MdlStrTGZ] loading weights from /tmp/tmpquyagymo/model/weights.pt
+[17:58:21 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpquyagymo.
+[17:58:21 - Predict] Model device: cpu
+[17:58:21 - Predict] Running prediction at full precision
+[17:58:21 - Predict] Processing 1 short region(s).
+[17:58:21 - PWorker] Running inference for 0.0M draft bases.
+[17:58:22 - PWorker] Processed 1 batches
+[17:58:22 - PWorker] All done, 0 remainder regions.
+[17:58:22 - Predict] Finished processing all regions.
+[17:58:23 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12309/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.58] collected minimizers
+[M::mm_idx_gen::0.002*1.44] sorted minimizers
+[M::main::0.002*1.44] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.43] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.42] distinct minimizers: 165 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.976; total length: 986
+[M::worker_pipeline::0.003*1.12] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12309.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12309/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:58:31 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpyb15l774.
+[17:58:33 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpd5j759k5.
+[17:58:35 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpeirtcojh.
+[17:58:35 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmphjoim9fc.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12310.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12310.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.63] collected minimizers
+[M::mm_idx_gen::0.003*0.66] sorted minimizers
+[M::main::0.004*0.72] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.72] distinct minimizers: 167 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.904; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12310.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12310.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.003*0.79] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.003*0.79] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.003*0.79] distinct minimizers: 167 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.904; total length: 986
+[M::worker_pipeline::0.135*0.97] mapped 652 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12310.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12310.fastq
+[M::main] Real time: 0.136 sec; CPU: 0.132 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[17:58:37 - Predict] Processing region(s): group_12310:0-986
+[17:58:37 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:58:38 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:58:38 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:58:38 - MdlStrTGZ] loading weights from /tmp/tmpl2pe8m7i/model/weights.pt
+[17:58:38 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpl2pe8m7i.
+[17:58:38 - Predict] Model device: cpu
+[17:58:38 - Predict] Running prediction at full precision
+[17:58:39 - Predict] Processing 1 short region(s).
+[17:58:39 - PWorker] Running inference for 0.0M draft bases.
+[17:58:39 - PWorker] Processed 1 batches
+[17:58:39 - PWorker] All done, 0 remainder regions.
+[17:58:39 - Predict] Finished processing all regions.
+[17:58:41 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12310/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.025*0.09] collected minimizers
+[M::mm_idx_gen::0.025*0.10] sorted minimizers
+[M::main::0.025*0.10] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.025*0.10] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.025*0.11] distinct minimizers: 167 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.904; total length: 986
+[M::worker_pipeline::0.046*0.07] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12310.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12310/consensus.fasta
+[M::main] Real time: 0.047 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:58:50 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp3rih633u.
+[17:58:54 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpfv5bqypl.
+[17:58:57 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp50vu5j8o.
+[17:58:57 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpsp80bkcg.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12311.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12311.fasta.map-ont.mmi
+[M::mm_idx_gen::0.013*0.17] collected minimizers
+[M::mm_idx_gen::0.013*0.20] sorted minimizers
+[M::main::0.014*0.24] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.014*0.24] distinct minimizers: 172 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.733; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12311.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12311.fasta
+[M::main] Real time: 0.020 sec; CPU: 0.004 sec; Peak RSS: 0.003 GB
+[M::main::0.017*0.16] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.017*0.17] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.017*0.17] distinct minimizers: 172 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.733; total length: 986
+[M::worker_pipeline::0.237*0.86] mapped 1021 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12311.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12311.fastq
+[M::main] Real time: 0.238 sec; CPU: 0.203 sec; Peak RSS: 0.005 GB
+Running medaka inference
+[17:59:00 - Predict] Processing region(s): group_12311:0-986
+[17:59:00 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:59:00 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:59:01 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:59:01 - MdlStrTGZ] loading weights from /tmp/tmpjq_ik8xy/model/weights.pt
+[17:59:01 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpjq_ik8xy.
+[17:59:01 - Predict] Model device: cpu
+[17:59:01 - Predict] Running prediction at full precision
+[17:59:01 - Predict] Processing 1 short region(s).
+[17:59:01 - PWorker] Running inference for 0.0M draft bases.
+[17:59:01 - PWorker] Processed 1 batches
+[17:59:01 - PWorker] All done, 0 remainder regions.
+[17:59:01 - Predict] Finished processing all regions.
+[17:59:04 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12311/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.003*0.77] collected minimizers
+[M::mm_idx_gen::0.003*0.79] sorted minimizers
+[M::main::0.003*0.79] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.003*0.79] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.003*0.80] distinct minimizers: 172 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.733; total length: 986
+[M::worker_pipeline::0.005*0.63] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12311.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12311/consensus.fasta
+[M::main] Real time: 0.005 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:59:15 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpxx1_1lj_.
+[17:59:18 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmph9h43o1e.
+[17:59:21 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmptyaaqwpv.
+[17:59:21 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpyjx30y3y.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12312.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12312.fasta.map-ont.mmi
+[M::mm_idx_gen::0.027*0.09] collected minimizers
+[M::mm_idx_gen::0.027*0.10] sorted minimizers
+[M::main::0.028*0.12] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.028*0.12] distinct minimizers: 161 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.124; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12312.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12312.fasta
+[M::main] Real time: 0.033 sec; CPU: 0.004 sec; Peak RSS: 0.002 GB
+[M::main::0.018*0.15] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.018*0.16] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.018*0.16] distinct minimizers: 161 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.124; total length: 986
+[M::worker_pipeline::0.092*0.73] mapped 334 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12312.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12312.fastq
+[M::main] Real time: 0.095 sec; CPU: 0.068 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[17:59:24 - Predict] Processing region(s): group_12312:0-986
+[17:59:24 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:59:24 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:59:25 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:59:25 - MdlStrTGZ] loading weights from /tmp/tmpliujbfgz/model/weights.pt
+[17:59:25 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpliujbfgz.
+[17:59:25 - Predict] Model device: cpu
+[17:59:25 - Predict] Running prediction at full precision
+[17:59:25 - Predict] Processing 1 short region(s).
+[17:59:25 - PWorker] Running inference for 0.0M draft bases.
+[17:59:25 - PWorker] Processed 1 batches
+[17:59:25 - PWorker] All done, 0 remainder regions.
+[17:59:25 - Predict] Finished processing all regions.
+[17:59:28 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12312/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.005*0.43] collected minimizers
+[M::mm_idx_gen::0.005*0.47] sorted minimizers
+[M::main::0.005*0.47] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.006*0.47] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.006*0.48] distinct minimizers: 161 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.124; total length: 986
+[M::worker_pipeline::0.013*0.26] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12312.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12312/consensus.fasta
+[M::main] Real time: 0.013 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[17:59:41 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpldnd9gm7.
+[17:59:43 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmph0m9w9gn.
+[17:59:46 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpq0j5uq6o.
+[17:59:46 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp7an31j2c.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12313.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12313.fasta.map-ont.mmi
+[M::mm_idx_gen::0.015*0.14] collected minimizers
+[M::mm_idx_gen::0.015*0.16] sorted minimizers
+[M::main::0.016*0.20] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.016*0.20] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12313.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12313.fasta
+[M::main] Real time: 0.021 sec; CPU: 0.004 sec; Peak RSS: 0.002 GB
+[M::main::0.008*0.34] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.008*0.34] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.008*0.35] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::worker_pipeline::0.610*0.86] mapped 2671 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12313.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12313.fastq
+[M::main] Real time: 0.613 sec; CPU: 0.528 sec; Peak RSS: 0.007 GB
+Running medaka inference
+[17:59:50 - Predict] Processing region(s): group_12313:0-986
+[17:59:50 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[17:59:50 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[17:59:51 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[17:59:51 - MdlStrTGZ] loading weights from /tmp/tmps0fuwf8y/model/weights.pt
+[17:59:51 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmps0fuwf8y.
+[17:59:51 - Predict] Model device: cpu
+[17:59:51 - Predict] Running prediction at full precision
+[17:59:51 - Predict] Processing 1 short region(s).
+[17:59:51 - PWorker] Running inference for 0.0M draft bases.
+[17:59:51 - PWorker] Processed 1 batches
+[17:59:51 - PWorker] All done, 0 remainder regions.
+[17:59:51 - Predict] Finished processing all regions.
+[17:59:54 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12313/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.008*0.37] collected minimizers
+[M::mm_idx_gen::0.008*0.40] sorted minimizers
+[M::main::0.008*0.40] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.008*0.40] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.008*0.40] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::worker_pipeline::0.016*0.25] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12313.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12313/consensus.fasta
+[M::main] Real time: 0.016 sec; CPU: 0.004 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:00:04 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpgiz7_jc1.
+[18:00:07 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpg9qodwnc.
+[18:00:09 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpu1s13u98.
+[18:00:09 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpvcwb95n7.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12314.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12314.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.72] collected minimizers
+[M::mm_idx_gen::0.003*0.75] sorted minimizers
+[M::main::0.004*0.80] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.80] distinct minimizers: 165 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.976; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12314.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12314.fasta
+[M::main] Real time: 0.005 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.66] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.66] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.67] distinct minimizers: 165 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.976; total length: 986
+[M::worker_pipeline::0.162*0.96] mapped 784 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12314.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12314.fastq
+[M::main] Real time: 0.163 sec; CPU: 0.157 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[18:00:11 - Predict] Processing region(s): group_12314:0-986
+[18:00:11 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:00:11 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:00:12 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:00:12 - MdlStrTGZ] loading weights from /tmp/tmpnp481dws/model/weights.pt
+[18:00:12 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpnp481dws.
+[18:00:12 - Predict] Model device: cpu
+[18:00:12 - Predict] Running prediction at full precision
+[18:00:12 - Predict] Processing 1 short region(s).
+[18:00:12 - PWorker] Running inference for 0.0M draft bases.
+[18:00:12 - PWorker] Processed 1 batches
+[18:00:12 - PWorker] All done, 0 remainder regions.
+[18:00:12 - Predict] Finished processing all regions.
+[18:00:14 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12314/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.58] collected minimizers
+[M::mm_idx_gen::0.002*1.45] sorted minimizers
+[M::main::0.002*1.44] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.43] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.42] distinct minimizers: 165 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.976; total length: 986
+[M::worker_pipeline::0.003*1.10] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12314.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12314/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:00:22 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmphszurb48.
+[18:00:24 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmphq6ldsou.
+[18:00:26 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpwf8m8twn.
+[18:00:26 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp90xxkb30.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12315.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12315.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.67] collected minimizers
+[M::mm_idx_gen::0.003*0.70] sorted minimizers
+[M::main::0.004*0.76] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.76] distinct minimizers: 162 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.086; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12315.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12315.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.69] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.68] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.68] distinct minimizers: 162 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.086; total length: 986
+[M::worker_pipeline::0.047*0.95] mapped 217 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12315.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12315.fastq
+[M::main] Real time: 0.049 sec; CPU: 0.046 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[18:00:29 - Predict] Processing region(s): group_12315:0-986
+[18:00:29 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:00:29 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:00:29 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:00:29 - MdlStrTGZ] loading weights from /tmp/tmpdyaam4ea/model/weights.pt
+[18:00:29 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpdyaam4ea.
+[18:00:29 - Predict] Model device: cpu
+[18:00:29 - Predict] Running prediction at full precision
+[18:00:29 - Predict] Processing 1 short region(s).
+[18:00:29 - PWorker] Running inference for 0.0M draft bases.
+[18:00:30 - PWorker] Processed 1 batches
+[18:00:30 - PWorker] All done, 0 remainder regions.
+[18:00:30 - Predict] Finished processing all regions.
+[18:00:31 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12315/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.002*1.04] collected minimizers
+[M::mm_idx_gen::0.002*1.03] sorted minimizers
+[M::main::0.002*1.03] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.003*1.03] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.003*1.02] distinct minimizers: 162 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.086; total length: 986
+[M::worker_pipeline::0.004*0.79] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12315.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12315/consensus.fasta
+[M::main] Real time: 0.004 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:00:40 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpu_41nvtc.
+[18:00:42 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmplrfofrg2.
+[18:00:44 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpziqg5ypk.
+[18:00:44 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpvgj0ce1a.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12316.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12316.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.77] collected minimizers
+[M::mm_idx_gen::0.003*0.79] sorted minimizers
+[M::main::0.004*0.83] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.83] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12316.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12316.fasta
+[M::main] Real time: 0.005 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.72] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.72] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.72] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::worker_pipeline::0.073*0.96] mapped 346 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12316.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12316.fastq
+[M::main] Real time: 0.074 sec; CPU: 0.071 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[18:00:46 - Predict] Processing region(s): group_12316:0-986
+[18:00:46 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:00:46 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:00:46 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:00:46 - MdlStrTGZ] loading weights from /tmp/tmpbgs151we/model/weights.pt
+[18:00:46 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpbgs151we.
+[18:00:46 - Predict] Model device: cpu
+[18:00:46 - Predict] Running prediction at full precision
+[18:00:46 - Predict] Processing 1 short region(s).
+[18:00:46 - PWorker] Running inference for 0.0M draft bases.
+[18:00:47 - PWorker] Processed 1 batches
+[18:00:47 - PWorker] All done, 0 remainder regions.
+[18:00:47 - Predict] Finished processing all regions.
+[18:00:48 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12316/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.64] collected minimizers
+[M::mm_idx_gen::0.002*1.50] sorted minimizers
+[M::main::0.002*1.49] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.48] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.47] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::worker_pipeline::0.003*1.06] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12316.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12316/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:00:56 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpie9aumbr.
+[18:00:58 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmptglkcw7s.
+[18:01:00 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp0wbocyvp.
+[18:01:00 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp5vdhfz86.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12317.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12317.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.67] collected minimizers
+[M::mm_idx_gen::0.003*0.70] sorted minimizers
+[M::main::0.004*0.76] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.76] distinct minimizers: 160 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.162; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12317.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12317.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.003*0.79] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.80] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.80] distinct minimizers: 160 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.162; total length: 986
+[M::worker_pipeline::0.162*0.97] mapped 796 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12317.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12317.fastq
+[M::main] Real time: 0.163 sec; CPU: 0.157 sec; Peak RSS: 0.007 GB
+Running medaka inference
+[18:01:02 - Predict] Processing region(s): group_12317:0-986
+[18:01:02 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:01:02 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:01:03 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:01:03 - MdlStrTGZ] loading weights from /tmp/tmpankejkbz/model/weights.pt
+[18:01:03 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpankejkbz.
+[18:01:03 - Predict] Model device: cpu
+[18:01:03 - Predict] Running prediction at full precision
+[18:01:03 - Predict] Processing 1 short region(s).
+[18:01:03 - PWorker] Running inference for 0.0M draft bases.
+[18:01:03 - PWorker] Processed 1 batches
+[18:01:03 - PWorker] All done, 0 remainder regions.
+[18:01:03 - Predict] Finished processing all regions.
+[18:01:05 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12317/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.70] collected minimizers
+[M::mm_idx_gen::0.002*1.54] sorted minimizers
+[M::main::0.002*1.53] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.52] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.51] distinct minimizers: 160 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.162; total length: 986
+[M::worker_pipeline::0.003*1.14] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12317.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12317/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:01:13 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp0sh9vaau.
+[18:01:15 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp4mzhi7oi.
+[18:01:17 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpl4a9xluo.
+[18:01:17 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpcfgm8qdm.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12318.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12318.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.68] collected minimizers
+[M::mm_idx_gen::0.004*0.71] sorted minimizers
+[M::main::0.004*0.76] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.76] distinct minimizers: 170 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.800; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12318.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12318.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.004 sec; Peak RSS: 0.002 GB
+[M::main::0.003*0.75] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.003*0.76] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.76] distinct minimizers: 170 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.800; total length: 986
+[M::worker_pipeline::0.142*0.97] mapped 696 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12318.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12318.fastq
+[M::main] Real time: 0.144 sec; CPU: 0.139 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[18:01:19 - Predict] Processing region(s): group_12318:0-986
+[18:01:19 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:01:19 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:01:20 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:01:20 - MdlStrTGZ] loading weights from /tmp/tmppjhj4mkm/model/weights.pt
+[18:01:20 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmppjhj4mkm.
+[18:01:20 - Predict] Model device: cpu
+[18:01:20 - Predict] Running prediction at full precision
+[18:01:20 - Predict] Processing 1 short region(s).
+[18:01:20 - PWorker] Running inference for 0.0M draft bases.
+[18:01:20 - PWorker] Processed 1 batches
+[18:01:20 - PWorker] All done, 0 remainder regions.
+[18:01:20 - Predict] Finished processing all regions.
+[18:01:22 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12318/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.45] collected minimizers
+[M::mm_idx_gen::0.002*1.36] sorted minimizers
+[M::main::0.002*1.35] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.35] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.34] distinct minimizers: 170 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.800; total length: 986
+[M::worker_pipeline::0.003*1.04] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12318.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12318/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:01:30 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp7jlqhpqj.
+[18:01:32 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpmp6fbb6m.
+[18:01:34 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp4ciov2em.
+[18:01:34 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpehb_h1iw.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12319.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12319.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.57] collected minimizers
+[M::mm_idx_gen::0.004*0.61] sorted minimizers
+[M::main::0.005*0.68] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.005*0.68] distinct minimizers: 171 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.766; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12319.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12319.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.71] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.72] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.72] distinct minimizers: 171 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.766; total length: 986
+[M::worker_pipeline::0.212*0.97] mapped 1021 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12319.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12319.fastq
+[M::main] Real time: 0.214 sec; CPU: 0.207 sec; Peak RSS: 0.005 GB
+Running medaka inference
+[18:01:36 - Predict] Processing region(s): group_12319:0-986
+[18:01:36 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:01:36 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:01:37 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:01:37 - MdlStrTGZ] loading weights from /tmp/tmp08wysvmy/model/weights.pt
+[18:01:37 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp08wysvmy.
+[18:01:37 - Predict] Model device: cpu
+[18:01:37 - Predict] Running prediction at full precision
+[18:01:37 - Predict] Processing 1 short region(s).
+[18:01:37 - PWorker] Running inference for 0.0M draft bases.
+[18:01:37 - PWorker] Processed 1 batches
+[18:01:37 - PWorker] All done, 0 remainder regions.
+[18:01:37 - Predict] Finished processing all regions.
+[18:01:39 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12319/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.69] collected minimizers
+[M::mm_idx_gen::0.002*1.53] sorted minimizers
+[M::main::0.002*1.52] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.51] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.50] distinct minimizers: 171 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.766; total length: 986
+[M::worker_pipeline::0.003*1.16] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12319.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12319/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:01:47 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmplits_a5z.
+[18:01:49 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp65q380ju.
+[18:01:51 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmps9n1vd4d.
+[18:01:51 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpbxwlb2f5.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12320.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12320.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.68] collected minimizers
+[M::mm_idx_gen::0.003*0.71] sorted minimizers
+[M::main::0.004*0.76] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.77] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12320.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12320.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.75] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.75] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.76] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::worker_pipeline::0.227*0.94] mapped 1092 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12320.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12320.fastq
+[M::main] Real time: 0.228 sec; CPU: 0.215 sec; Peak RSS: 0.005 GB
+Running medaka inference
+[18:01:54 - Predict] Processing region(s): group_12320:0-986
+[18:01:54 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:01:54 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:01:54 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:01:54 - MdlStrTGZ] loading weights from /tmp/tmpcw5ink9e/model/weights.pt
+[18:01:54 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpcw5ink9e.
+[18:01:54 - Predict] Model device: cpu
+[18:01:54 - Predict] Running prediction at full precision
+[18:01:54 - Predict] Processing 1 short region(s).
+[18:01:54 - PWorker] Running inference for 0.0M draft bases.
+[18:01:55 - PWorker] Processed 1 batches
+[18:01:55 - PWorker] All done, 0 remainder regions.
+[18:01:55 - Predict] Finished processing all regions.
+[18:01:56 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12320/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.53] collected minimizers
+[M::mm_idx_gen::0.002*1.40] sorted minimizers
+[M::main::0.002*1.40] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.39] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.38] distinct minimizers: 168 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.869; total length: 986
+[M::worker_pipeline::0.003*1.09] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12320.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12320/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:02:05 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpyj9hiy6p.
+[18:02:06 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp5urvg8k0.
+[18:02:08 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpwxvpf_p1.
+[18:02:08 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp38_155a4.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12321.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12321.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.67] collected minimizers
+[M::mm_idx_gen::0.003*0.70] sorted minimizers
+[M::main::0.004*0.75] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.76] distinct minimizers: 165 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.976; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12321.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12321.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.70] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.70] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.71] distinct minimizers: 165 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.976; total length: 986
+[M::worker_pipeline::0.069*0.96] mapped 319 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12321.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12321.fastq
+[M::main] Real time: 0.070 sec; CPU: 0.067 sec; Peak RSS: 0.006 GB
+Running medaka inference
+[18:02:10 - Predict] Processing region(s): group_12321:0-986
+[18:02:10 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:02:10 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:02:11 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:02:11 - MdlStrTGZ] loading weights from /tmp/tmpzelw2urr/model/weights.pt
+[18:02:11 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpzelw2urr.
+[18:02:11 - Predict] Model device: cpu
+[18:02:11 - Predict] Running prediction at full precision
+[18:02:11 - Predict] Processing 1 short region(s).
+[18:02:11 - PWorker] Running inference for 0.0M draft bases.
+[18:02:11 - PWorker] Processed 1 batches
+[18:02:11 - PWorker] All done, 0 remainder regions.
+[18:02:11 - Predict] Finished processing all regions.
+[18:02:13 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12321/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.002*1.39] collected minimizers
+[M::mm_idx_gen::0.002*1.31] sorted minimizers
+[M::main::0.002*1.30] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.30] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.29] distinct minimizers: 165 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.976; total length: 986
+[M::worker_pipeline::0.003*1.06] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12321.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12321/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:02:21 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmph0gumlba.
+[18:02:23 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp0ybr9rva.
+[18:02:25 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpj9l_o_v8.
+[18:02:25 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpkp7g3vvf.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12322.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12322.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.64] collected minimizers
+[M::mm_idx_gen::0.003*0.68] sorted minimizers
+[M::main::0.004*0.74] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.74] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12322.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12322.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.77] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.78] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.78] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.258*0.95] mapped 1251 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12322.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12322.fastq
+[M::main] Real time: 0.260 sec; CPU: 0.247 sec; Peak RSS: 0.007 GB
+Running medaka inference
+[18:02:27 - Predict] Processing region(s): group_12322:0-986
+[18:02:27 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:02:27 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:02:28 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:02:28 - MdlStrTGZ] loading weights from /tmp/tmp1jzqpre6/model/weights.pt
+[18:02:28 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp1jzqpre6.
+[18:02:28 - Predict] Model device: cpu
+[18:02:28 - Predict] Running prediction at full precision
+[18:02:28 - Predict] Processing 1 short region(s).
+[18:02:28 - PWorker] Running inference for 0.0M draft bases.
+[18:02:29 - PWorker] Processed 1 batches
+[18:02:29 - PWorker] All done, 0 remainder regions.
+[18:02:29 - Predict] Finished processing all regions.
+[18:02:30 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12322/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.56] collected minimizers
+[M::mm_idx_gen::0.002*1.43] sorted minimizers
+[M::main::0.002*1.43] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.42] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.41] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.003*1.12] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12322.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12322/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:02:38 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp1jhq1b15.
+[18:02:40 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpc_5gu261.
+[18:02:42 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpyoop5q6m.
+[18:02:42 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp7u2aiqaa.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12323.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12323.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.66] collected minimizers
+[M::mm_idx_gen::0.003*0.69] sorted minimizers
+[M::main::0.004*0.75] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.75] distinct minimizers: 172 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.733; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12323.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12323.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.003*0.76] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.003*0.76] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.76] distinct minimizers: 172 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.733; total length: 986
+[M::worker_pipeline::0.164*0.97] mapped 789 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12323.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12323.fastq
+[M::main] Real time: 0.165 sec; CPU: 0.160 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[18:02:44 - Predict] Processing region(s): group_12323:0-986
+[18:02:44 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:02:44 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:02:45 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:02:45 - MdlStrTGZ] loading weights from /tmp/tmpi101opg3/model/weights.pt
+[18:02:45 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpi101opg3.
+[18:02:45 - Predict] Model device: cpu
+[18:02:45 - Predict] Running prediction at full precision
+[18:02:45 - Predict] Processing 1 short region(s).
+[18:02:45 - PWorker] Running inference for 0.0M draft bases.
+[18:02:45 - PWorker] Processed 1 batches
+[18:02:45 - PWorker] All done, 0 remainder regions.
+[18:02:45 - Predict] Finished processing all regions.
+[18:02:47 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12323/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.83] collected minimizers
+[M::mm_idx_gen::0.002*1.63] sorted minimizers
+[M::main::0.002*1.62] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.60] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.59] distinct minimizers: 172 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.733; total length: 986
+[M::worker_pipeline::0.003*1.20] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12323.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12323/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:02:55 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp7h8wqdff.
+[18:02:57 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpqmf2_x4q.
+[18:02:59 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmphu3gsfhw.
+[18:02:59 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpqvi26igh.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12324.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12324.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.68] collected minimizers
+[M::mm_idx_gen::0.003*0.71] sorted minimizers
+[M::main::0.004*0.76] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.76] distinct minimizers: 171 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.766; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12324.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12324.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.75] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.75] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.75] distinct minimizers: 171 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.766; total length: 986
+[M::worker_pipeline::0.146*0.96] mapped 702 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12324.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12324.fastq
+[M::main] Real time: 0.147 sec; CPU: 0.141 sec; Peak RSS: 0.007 GB
+Running medaka inference
+[18:03:01 - Predict] Processing region(s): group_12324:0-986
+[18:03:01 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:03:01 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:03:02 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:03:02 - MdlStrTGZ] loading weights from /tmp/tmpv9lu34wm/model/weights.pt
+[18:03:02 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpv9lu34wm.
+[18:03:02 - Predict] Model device: cpu
+[18:03:02 - Predict] Running prediction at full precision
+[18:03:02 - Predict] Processing 1 short region(s).
+[18:03:02 - PWorker] Running inference for 0.0M draft bases.
+[18:03:02 - PWorker] Processed 1 batches
+[18:03:02 - PWorker] All done, 0 remainder regions.
+[18:03:02 - Predict] Finished processing all regions.
+[18:03:04 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12324/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.002*1.42] collected minimizers
+[M::mm_idx_gen::0.002*1.33] sorted minimizers
+[M::main::0.002*1.33] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.33] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.32] distinct minimizers: 171 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.766; total length: 986
+[M::worker_pipeline::0.003*1.06] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12324.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12324/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:03:12 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp5o3v1pog.
+[18:03:13 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpsad7zz8k.
+[18:03:15 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmptq0gkfpm.
+[18:03:15 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp0bvuj0en.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12325.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12325.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.73] collected minimizers
+[M::mm_idx_gen::0.003*0.76] sorted minimizers
+[M::main::0.004*0.81] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.81] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12325.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12325.fasta
+[M::main] Real time: 0.005 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.003*0.89] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.003*0.90] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.003*0.90] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.101*0.97] mapped 489 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12325.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12325.fastq
+[M::main] Real time: 0.102 sec; CPU: 0.099 sec; Peak RSS: 0.004 GB
+Running medaka inference
+[18:03:17 - Predict] Processing region(s): group_12325:0-986
+[18:03:17 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:03:17 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:03:18 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:03:18 - MdlStrTGZ] loading weights from /tmp/tmp_pxph7vi/model/weights.pt
+[18:03:18 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp_pxph7vi.
+[18:03:18 - Predict] Model device: cpu
+[18:03:18 - Predict] Running prediction at full precision
+[18:03:18 - Predict] Processing 1 short region(s).
+[18:03:18 - PWorker] Running inference for 0.0M draft bases.
+[18:03:18 - PWorker] Processed 1 batches
+[18:03:18 - PWorker] All done, 0 remainder regions.
+[18:03:18 - Predict] Finished processing all regions.
+[18:03:20 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12325/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.002*1.36] collected minimizers
+[M::mm_idx_gen::0.002*1.28] sorted minimizers
+[M::main::0.002*1.28] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.27] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.27] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.003*1.05] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12325.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12325/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.004 sec; Peak RSS: 0.005 GB
+Attempting to automatically select model version.
+WARNING: Failed to detect a model version, will use default: 'r1041_e82_400bps_sup_v5.2.0'
+Checking program versions
+This is medaka 2.1.1
+Program    Version    Required   Pass     
+bcftools   1.22       1.11       True     
+bgzip      1.22.1     1.11       True     
+minimap2   2.30       2.11       True     
+samtools   1.22.1     1.11       True     
+tabix      1.22.1     1.11       True     
+[18:03:28 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp77r350hn.
+[18:03:30 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpunbg5v2o.
+[18:03:32 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmpjrnxp5mu.
+[18:03:32 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp4j1qppsx.
+Aligning basecalls to draft
+Creating fai index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12326.fasta.fai
+Creating mmi index file /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12326.fasta.map-ont.mmi
+[M::mm_idx_gen::0.003*0.58] collected minimizers
+[M::mm_idx_gen::0.003*0.62] sorted minimizers
+[M::main::0.004*0.68] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.69] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12326.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12326.fasta
+[M::main] Real time: 0.006 sec; CPU: 0.003 sec; Peak RSS: 0.002 GB
+[M::main::0.004*0.66] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.004*0.67] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.004*0.68] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.246*0.95] mapped 1180 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 1 -a /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12326.fasta.map-ont.mmi /n/scratch/groups/hms/sysbio/paulsson/de64/sync_folder/2022-08-24_lDE24_Nanopore/readgroups/subsample=0/chunk_246/group_12326.fastq
+[M::main] Real time: 0.248 sec; CPU: 0.234 sec; Peak RSS: 0.005 GB
+Running medaka inference
+[18:03:34 - Predict] Processing region(s): group_12326:0-986
+[18:03:34 - Predict] Using model: /home/de64/micromamba/envs/nanopore/lib/python3.10/site-packages/medaka/data/r1041_e82_400bps_sup_v5.2.0_model_pt.tar.gz.
+[18:03:34 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[18:03:35 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[18:03:35 - MdlStrTGZ] loading weights from /tmp/tmp23amonbr/model/weights.pt
+[18:03:35 - MdlStrTGZ] Successfully removed temporary files from /tmp/tmp23amonbr.
+[18:03:35 - Predict] Model device: cpu
+[18:03:35 - Predict] Running prediction at full precision
+[18:03:35 - Predict] Processing 1 short region(s).
+[18:03:35 - PWorker] Running inference for 0.0M draft bases.
+[18:03:35 - PWorker] Processed 1 batches
+[18:03:35 - PWorker] All done, 0 remainder regions.
+[18:03:35 - Predict] Finished processing all regions.
+[18:03:37 - DataIndx] Loaded 1/1 (100.00%) sample files.
+Polished assembly written to /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12326/consensus.fasta, have a nice day.
+[M::mm_idx_gen::0.001*1.57] collected minimizers
+[M::mm_idx_gen::0.002*1.44] sorted minimizers
+[M::main::0.002*1.44] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.002*1.43] mid_occ = 10
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.002*1.41] distinct minimizers: 169 (100.00% are singletons); average occurrences: 1.000; average spacing: 5.834; total length: 986
+[M::worker_pipeline::0.003*1.08] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/grouprefs/subsample=0/chunk_246/group_12326.fasta /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/consensus/subsample=0/chunk_246/group_12326/consensus.fasta
+[M::main] Real time: 0.003 sec; CPU: 0.003 sec; Peak RSS: 0.003 GB
+[Fri Sep 18 18:03:38 2026]
+Finished job 0.
+1 of 1 steps (100%) done

@@ -2,6 +2,25 @@
 
 Changes and to-dos collected during review, before they are merged or published.
 
+## Added: lDE24 (Z-ring library), to include in the Zenodo repack
+
+- **Code (2026-12-03):** `Sequencing/lDE24/` (the lDE26 workflow with a 400 bps `guppy_config`; QC notebook writes
+  `lDE24_df.tsv`) and `Image_Analysis/lDE24/` (notebooks 1–6 and 8 adapted from lDE26 with minimal edits, plus
+  `image_processing_parameters/`). Ported from `LiLab_Notebooks_wAgents` (`misc/2022-08-24_snakemake_lDE24`,
+  `misc/2022-08-19_lDE24_Image_Analysis`; working notes in `misc/2026-11-07_lDE24_Notes/BRIEF.md`).
+- **Data:** added to the group-folder `Data/` on 2026-12-03, laid out like lDE26; not yet in the published deposit.
+  - `Data/lDE24_Sequencing/`: `output.tsv`, `barcode_counts_dict.pkl`, `lDE24_df.tsv`, and the lDE20 design table
+    `2021-04-20_Essential_KO_Lib_df_coords_corrected.tsv` (lDE24 is a sub-library of lDE20; byte-identical to the copy in
+    `lDE20_Sequencing/`).
+  - `Data/lDE24_Imaging/`: `2022-08-19_lDE24_Steady_State_df_Estimators_wStats.{csv,pkl}` and
+    `2023-04-25_sgRNA_Timeseries_df.pkl` (notebook 6 keeps lDE26's file name).
+  - All copied byte for byte from the run outputs on scratch (`sync_folder/2022-08-24_lDE24_Nanopore/`,
+    `sync_folder/2022-08-19_lDE24_Run_1/`).
+- **Pipeline settings that differ from lDE26:** barcode calling `remove_bit_list=[1,15,22,28]`, `hamming_thr=2`
+  (kept after an exact-match re-check); notebook-3 trench offset `offset_x=-92 px`; CRISPRi induction at frame 40
+  (3-min frames); no `NoTarget`/`OnlyPlasmid` controls, so notebook 8 runs without p-values (`include_pvals=False`).
+- **Not used by any figure yet.**
+
 ## To do: Zenodo repack (lDE26 segregation columns removed)
 
 The group-folder copy of the Zenodo data now differs from the published deposit

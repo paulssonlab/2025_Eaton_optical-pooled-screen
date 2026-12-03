@@ -1,0 +1,20 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job counts:
+	count	jobs
+	1	getbarcodes
+	1
+
+[Fri Sep 18 17:34:31 2026]
+rule getbarcodes:
+    input: /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/graph_output/readset_24.gaf
+    output: /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/graph_output/readset_24.tsv
+    jobid: 0
+    wildcards: readfile=readset_24
+    resources: partition=short, time=10, mem=1000, cpus=1, ntasks=1, optflags=
+
+[Fri Sep 18 17:34:42 2026]
+Finished job 0.
+1 of 1 steps (100%) done

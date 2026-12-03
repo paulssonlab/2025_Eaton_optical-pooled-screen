@@ -11,6 +11,7 @@ This folder contains notebooks for mother machine time-lapse image analysis acro
 #### CRISPRi Libraries
 
 - `lDE20/` — **Essentialome-wide mismatch-CRISPRi screen**  pooled sgRNA library imaged in mother machine to quantify growth/morphology dynamics before and after CRISPRi induction.
+- `lDE24/` — **ZapA-sfGFP Z-ring-reporter CRISPRi library**: a 509-sgRNA sub-library of lDE20 (272 genes, spanning the mismatch titration) imaged with ZapA-sfGFP and mCherry (cells segmented on mCherry), every 3 min for 10 h with dCas9 induced at 2 h. Notebooks follow `lDE26/` (no nucleoid steps).
 - `lDE26/` — **HU-mCherry nucleoid-reporter CRISPRi library** selected strong sgRNA library enabling nucleoid phenotyping alongside standard growth/morphology.
 - `lDE28/` — Same HU-mCherry CRISPRi library in a **ΔrelA background** (SpoT intact) used to dissect RelA-independent regulation in translation/growth-law phenotypes.
 - `lDE30/` — Same HU-mCherry CRISPRi library in a **ΔrelA ΔspoT background** (no (p)ppGpp) used to test which scalings/phenotypes require (p)ppGpp.

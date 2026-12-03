@@ -1,0 +1,21 @@
+Building DAG of jobs...
+Updating job 0 (makereadfiles).
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job counts:
+	count	jobs
+	1	makereadfiles
+	1
+
+[Fri Sep 18 17:24:01 2026]
+checkpoint makereadfiles:
+    input: /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/fastq_chunks/chunk_0, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/fastq_chunks/chunk_1, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/fastq_chunks/chunk_2, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/fastq_chunks/chunk_3, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/fastq_chunks/chunk_4, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/fastq_chunks/chunk_5, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/fastq_chunks/chunk_6, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/fastq_chunks/chunk_7, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/fastq_chunks/chunk_8, /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/fastq_chunks/chunk_9
+    output: /home/de64/scratch/de64/sync_folder/2022-08-24_lDE24_Nanopore/reads
+    jobid: 2
+    resources: partition=short, time=60, mem=8000, cpus=1, ntasks=1, optflags=
+Downstream jobs will be updated after completion.
+
+[Fri Sep 18 17:28:05 2026]
+Finished job 2.
+1 of 1 steps (100%) done

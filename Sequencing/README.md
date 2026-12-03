@@ -31,6 +31,8 @@ Raw sequencing reads for Nanopore and NGS libraries have been deposited in the N
 - `QC_outputs/`  
   Output folder used for QC plots/tables and exported summary data products.
 
+`lDE24/` uses the same workflow, scripts and reference graph as `lDE26/` with one difference: its run was sequenced at 400 bps, so the config sets `guppy_config: dna_r10.4.1_e8.2_400bps_hac.cfg` in place of `flowcell`/`kit` (which would select the 260 bps model), and the Guppy rule passes `--config`.
+
 ---
 
 ## Example analysis: `lDE26`
