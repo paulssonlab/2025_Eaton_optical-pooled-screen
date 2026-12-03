@@ -40,8 +40,8 @@ The group-folder copy of the Zenodo data now differs from the published deposit
 - **Effect on the paper:** none. The only reader, `Figures/Figure_S13.ipynb`, uses `Mid-Cycle time (s)`,
   `Division: Volume` and `Division: Width`, so it gives the same figure. Notebook 6 has the segregation features
   commented out, and the steady-state estimators don't include them.
-- **Still old:** `Data.zip` next to `Data/` (2026-01-07) still holds the original files. Rebuild it too, or
-  drop it, when repacking.
+- **Old zip archived (2026-12-03):** `Data.zip` next to `Data/` (the 2026-01-07 snapshot, matching the published
+  deposit's contents) renamed to `Data_2026-01-07.zip` and kept for now; not rebuilt.
 - **Related:** the trenchripper fix for future runs is commit `a7964bd` on branch `review-fixes` of
   paulssonlab/TrenchRipper (not pushed). `projection.py` now relabels masks the way tracking does, so
   Cell Projection ID = Segment Index.
