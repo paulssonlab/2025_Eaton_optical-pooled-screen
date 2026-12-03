@@ -21,7 +21,23 @@ Changes and to-dos collected during review, before they are merged or published.
   (3-min frames); no `NoTarget`/`OnlyPlasmid` controls, so notebook 8 runs without p-values (`include_pvals=False`).
 - **Not used by any figure yet.**
 
-## To do: Zenodo repack (lDE26 segregation columns removed)
+## Zenodo repack: parts built and verified (2026-12-03), not yet published
+
+- **Parts:** `/n/scratch/groups/hms/sysbio/paulsson/de64/zenodo_repack_2026-12-03/` (scratch: purged 45 days after last
+  access). 94 parts `data.tar.zst.part00`–`part93`, 250 MiB each (last 33 MB), 24.41 GB, md5s in `parts.md5`. Same layout
+  as the published record: `tar` of `Data/` (rooted at `Data/`, checkpoint copies included as before) → `zstd -3` →
+  `split -b 262144000 -d -a 2`. The published parts (91, 23.59 GB) were made at a higher zstd level; same unpacking command.
+- **Built by:** `pack.sbatch` in that folder (job 61682071). It streams the parts back through `zstd -dc | tar` and
+  checks every file against `Data/` by sha256: **213 files, 0 mismatches, 0 missing.**
+- **Contents vs. the published version** (compared with `Data_2026-01-07.zip`, the snapshot it was made from): the 7
+  lDE24 files added (see "Added: lDE24") and the 2 lDE26 `Raw_Cell_Width_Data` tables changed (segregation columns
+  removed, below); the other 204 files unchanged.
+- **To publish (Daniel):** `zenodo_new_version.py` in that folder makes a new-version draft of record 18174415, deletes
+  the carried-over parts, uploads the 94 new ones and checks each md5 (`ZENODO_TOKEN` from the environment; dry run
+  without `--go`; resumable). Then review the draft (add a version note: lDE24 data added, lDE26 segregation columns
+  removed) and press Publish. The concept DOI (10.5281/zenodo.14537795) cited in the README stays valid.
+
+## Zenodo repack: why (lDE26 segregation columns removed)
 
 The group-folder copy of the Zenodo data now differs from the published deposit
 (doi:10.5281/zenodo.14537795, record 18174415). Re-tar and recompress `Data/` (the deposit is split
