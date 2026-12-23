@@ -2,6 +2,44 @@
 
 Changes and to-dos collected during review, before they are merged or published.
 
+## lpxK and accA knockdown isolates added (code, tables and Figure FA1B)
+
+- **What (2026-12-20):** two runs of CRISPRi knockdown isolates in WT, ΔrelA and ΔrelA ΔspoT backgrounds: lpxK
+  (2023-09-11, Ti5, one headpath per strain, 111 timepoints) and accA (2026-12-15, Ti7, one headpath with the three
+  strains in consecutive FOV blocks, 145 timepoints). 10-min frames, mCherry only, no barcodes, no flat field.
+- **Code:** `Image_Analysis/lpxK_accA_ppGpp0_Strains/` added: notebooks 1, 2, 3 (one copy per headpath) and 5 as run,
+  plus each headpath's `.par` files in `image_processing_parameters/{accA,lpxK_WT,lpxK_relA,lpxK_ppGpp0}/`. Ported
+  from `LiLab_Notebooks_wAgents` (`misc/2026-12-18_lpxK_accA_KD_ppGpp0`; every value and its reason is in
+  `parameters.txt` there, state in `HANDOFF_2026-12-20.md`). No code change in the port. Committed 2026-12-23 (`af7c52f`).
+- **Data (2026-12-21):** `Data/lpxK_accA_Knockdowns/` added to the group-folder `Data/`:
+  `lpxK_accA_Timepoints_df.csv` (15,663,605 rows, 2.4 GB) and `lpxK_accA_Growth_df.csv` (12,474,814 rows, 1.5 GB),
+  written by the new `6_Figure_Table_Export.ipynb` from the merged tables of notebook 5 on scratch. Id, time,
+  measurement and `Condition` columns only, as in `Data/Validation_Imaging/`; growth rates per hour. Every column
+  is identical to the scratch table (job 63690537). `Length` is the rescaled one; `Length Rescaling` is the
+  trench's factor, so `Length`/`Length Rescaling` is the measured length. The cell-cycle table is not exported.
+- **Figure (2026-12-21, replaced 2026-12-23):** the provisional `Figures/Figure_F1.ipynb` ("Supplementary
+  Fig. F1") was deleted on 2026-12-23; its panel is now Figure FA1B of `Figures/Figure_FA1.ipynb` (commit
+  `64ffec5`, with `Figure_FA2.ipynb`). Reads only the two CSVs; output
+  `2024-11-23_Figure_Notebooks/FA1/Knockdown_Timeseries.png`. Median volume growth rate divided by ln 2 and median
+  cell length in 40-min bins (a bin is drawn if it holds at least 50 measurements from at least 100 trenches),
+  dashed line at 2 h. Decided by Daniel 2026-12-21: rescaled length (all strains start at 4.2 µm
+  by construction; unrescaled, ΔrelA ΔspoT starts at 5.3 µm against 4.0–4.1 for WT, so the legend must say so);
+  accA induction was at 2 h (confirmed; there is no protocol file).
+- **Small zip (2026-12-21):** `~/Data_lpxK_accA_Knockdowns_2026-12-07.zip` (968 MB, the two CSVs under
+  `Data/lpxK_accA_Knockdowns/`, sha256 checked against `Data/`), for transfer ahead of the full rebuild.
+- **Settings that differ from `Translation_Depletion_Strains`:** notebook 1 keeps only the centre of each accA field
+  (x 1443-2653 px), because neighbouring fields overlap; notebook 3 applies no R² cut to the instantaneous growth
+  table (the cut overstated slow growth after knockdown) and keeps rates above -0.5 per hour; lpxK segmentation
+  uses `Global Threshold` 8 (18 in 2024).
+- **Needs TrenchRipper commit `73b8ad7`** (on `master`, 2026-12-20): before it, removing trenches between
+  `generate_kymographs` and `post_process` left a stale index in `kymograph/metadata`.
+- **Still to do:**
+  - Rebuild `Data_2026-12-07.zip`: `Data/` now has 211 files, the zip 209 (it lacks the two CSVs above). The Zenodo
+    parts are older still (next sections).
+  - Figure legend and final figure number.
+  - Late lpxK ΔrelA ΔspoT filaments that reach the edge of the trench crop are dropped by `Border Buffer`, so late
+    cell length in that strain is a lower bound.
+
 ## lDE31 replaces lDE24 (Z-ring library), to include in the next Zenodo repack
 
 - **What (2026-12-14):** lDE31 is the lDE26 guide library (plasmid library plDE26) in a ZapA-sfGFP,
