@@ -126,3 +126,57 @@ Conceptually, the pipeline proceeds in these stages:
 - Generate/export a cleaned table suitable for downstream analysis (e.g., joining barcode calls to a library design table to build a barcode→variant mapping)
 
 ---
+
+## RNA-seq of knockdown strains: `RNAseq_Knockdown_Strains`
+
+`RNAseq_Knockdown_Strains/` contains a Snakemake pipeline that takes paired-end Illumina RNA-seq reads of twelve libraries (ten CRISPRi knockdown strains and two control strains, listed in `samples.tsv`) and produces a table of **read counts per gene per library** (plus mapping statistics), using salmon.
+
+### Running `RNAseq_Knockdown_Strains`
+
+1. Create the `rnaseq` environment from `RNAseq_Knockdown_Strains/environment.yml`.
+2. Edit the paths at the top of the `Snakefile`.
+3. Run Snakemake from `RNAseq_Knockdown_Strains/`.
+
+The typical command to run this pipeline on `SLURM` is:
+
+`snakemake --profile slurm aggquants`
+
+After the workflow completes, the main products are `Final_RNAseq_Counts.pkl` and `Final_RNAseq_Mapping_Stats.pkl` written under `SCRATCH_PATH`.
+
+### Required starting inputs
+
+For this pipeline, you must define at the top of the `Snakefile`:
+
+- **Raw reads**
+  - `FASTQ_PATH`: A directory containing the paired **`.fastq.gz`** files of each library (`{samplename}_R1_001.fastq.gz` and `{samplename}_R2_001.fastq.gz`).
+
+- **Reference**
+  - `REF_PATH`: The prefix of the NCBI RefSeq files of *E. coli* K-12 MG1655 (`GCF_000005845.2`): `_genomic.fna`, `_cds_from_genomic.fna` and `_rna_from_genomic.fna`.
+
+- **Writable scratch/output location**
+  - `SCRATCH_PATH`: A writable directory for the outputs.
+
+### What the Snakemake pipeline does
+
+1. **Build the transcriptome** (`buildtranscriptome`)  
+   `scripts/buildtranscriptome.py` writes one transcript per gene from the NCBI CDS and RNA sequences (`transcriptome.fa`), with a table of gene annotations (`gene_info.tsv`).
+
+2. **Build the salmon index** (`buildindex`)  
+   `salmon index` is run on the transcriptome, with the genome as decoy.
+
+3. **Quantify each library** (`quantreads`)  
+   `salmon quant -l ISR --validateMappings` is run on the reads of each library, as delivered (no trimming).
+
+4. **Aggregate counts and mapping statistics** (`aggquants`)  
+   `scripts/aggquants.py` writes `Final_RNAseq_Counts.pkl` (gene annotations and the read count of each gene in each library) and `Final_RNAseq_Mapping_Stats.pkl` (read pairs and mapped read pairs of each library).
+
+### QC + export notebook
+
+`Count_QC_and_Export.ipynb` reads the two pipeline tables (from the folder set as `data_rootpath`) and `samples.tsv`, and is run in the `rnaseq` environment. It:
+
+- Prints a QC table per library (read pairs, percent mapped, percent rRNA, genes detected)
+- Writes the two CSVs read by the figure notebook `Figures/Figure_R1.ipynb`:
+  - `RNAseq_Counts.csv`: gene annotations and the read count of each gene in each library
+  - `RNAseq_Libraries.csv`: target gene, sgRNA spacer and mapping statistics of each library
+
+---

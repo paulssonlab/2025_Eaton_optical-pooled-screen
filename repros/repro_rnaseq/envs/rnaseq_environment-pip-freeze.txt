@@ -1,0 +1,3 @@
+filechunkio==1.8
+pysftp==0.2.9
+zstandard==0.23.0

@@ -1,0 +1,67 @@
+import os
+
+SCRATCH_PATH = "/home/de64/scratch/de64/sync_folder/2026-12-23_RNAseq_Knockdown_Strains/"
+FASTQ_PATH = "/home/de64/scratch/de64/sync_folder/2026-12-23_RNAseq_Knockdown_Strains/fastq/"
+## NCBI RefSeq files of E. coli K-12 MG1655 (GCF_000005845.2): genome, CDS and RNA sequences
+REF_PATH = "/home/de64/scratch/de64/sync_folder/2026-12-23_RNAseq_Knockdown_Strains/reference/GCF_000005845.2_ASM584v2"
+
+if not os.path.exists("./logs_slurm"):
+    os.makedirs("./logs_slurm")
+
+##get sample names (paired-end reads: {samplename}_R1_001.fastq.gz and {samplename}_R2_001.fastq.gz)
+SAMPLE_LIST = sorted([filename[:-16] for filename in os.listdir(FASTQ_PATH) if filename[-16:]=='_R1_001.fastq.gz'])
+
+## First build the transcriptome (one transcript per gene) and its salmon index, with the genome as decoy
+
+rule buildtranscriptome:
+    input:
+        cdspath = REF_PATH + "_cds_from_genomic.fna",
+        rnapath = REF_PATH + "_rna_from_genomic.fna"
+    output:
+        transcriptomepath = SCRATCH_PATH + "transcriptome/transcriptome.fa",
+        geneinfopath = SCRATCH_PATH + "transcriptome/gene_info.tsv"
+    resources: partition="short", time_min=10, mem_mb=2000, cpus=1, optflags=""
+    script:
+        "scripts/buildtranscriptome.py"
+
+rule buildindex:
+    input:
+        transcriptomepath = SCRATCH_PATH + "transcriptome/transcriptome.fa",
+        genomepath = REF_PATH + "_genomic.fna"
+    output:
+        decoypath = SCRATCH_PATH + "transcriptome/decoys.txt",
+        gentromepath = SCRATCH_PATH + "transcriptome/gentrome.fa",
+        indexpath = directory(SCRATCH_PATH + "transcriptome/salmon_index")
+    resources: partition="short", time_min=10, mem_mb=8000, cpus=8, optflags=""
+    shell:
+        "grep '^>' {input.genomepath} | cut -d' ' -f1 | sed 's/^>//' > {output.decoypath}; "
+        "cat {input.transcriptomepath} {input.genomepath} > {output.gentromepath}; "
+        "salmon index -t {output.gentromepath} -d {output.decoypath} -i {output.indexpath} -p {resources.cpus}"
+
+## Then quantify each library (reads are used as delivered, without trimming)
+
+rule quantreads:
+    input:
+        read1path = FASTQ_PATH + "{samplename}_R1_001.fastq.gz",
+        read2path = FASTQ_PATH + "{samplename}_R2_001.fastq.gz",
+        indexpath = SCRATCH_PATH + "transcriptome/salmon_index"
+    output:
+        quantpath = SCRATCH_PATH + "quant/{samplename}/quant.sf",
+        metapath = SCRATCH_PATH + "quant/{samplename}/aux_info/meta_info.json"
+    resources: partition="short", time_min=60, mem_mb=16000, cpus=8, optflags=""
+    run:
+        quantdir = "/".join(output.quantpath.split("/")[:-1])
+        shell_str = "salmon quant -i {input.indexpath} -l ISR -1 {input.read1path} -2 {input.read2path} -p {resources.cpus} --validateMappings -o " + quantdir
+        shell(shell_str)
+
+rule aggquants:
+    input:
+        quantpaths = expand(SCRATCH_PATH + "quant/{samplename}/quant.sf",samplename=SAMPLE_LIST),
+        metapaths = expand(SCRATCH_PATH + "quant/{samplename}/aux_info/meta_info.json",samplename=SAMPLE_LIST),
+        geneinfopath = SCRATCH_PATH + "transcriptome/gene_info.tsv"
+    output:
+        countspath = SCRATCH_PATH + "Final_RNAseq_Counts.pkl",
+        statspath = SCRATCH_PATH + "Final_RNAseq_Mapping_Stats.pkl"
+    resources: partition="short", time_min=10, mem_mb=4000, cpus=1, optflags=""
+    script:
+        "scripts/aggquants.py"

@@ -1,0 +1,13 @@
+name: rnaseq
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - biopython
+  - jupyterlab
+  - numpy
+  - pandas
+  - pip
+  - python=3.10
+  - salmon==1.10.0
+  - snakemake==5.26.1
