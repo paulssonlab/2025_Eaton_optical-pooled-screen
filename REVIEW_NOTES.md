@@ -2,6 +2,44 @@
 
 Changes and to-dos collected during review, before they are merged or published.
 
+## RNA-seq of knockdown strains added (pipeline, tables and Figure R1)
+
+- **What (2026-12-25):** RNA-seq of ten CRISPRi knockdown strains (DE917–DE926) and two control strains (DE927
+  non-targeting guide, DE928 no guide); paired-end Illumina, one library per strain, no replicates.
+- **Code:** `Sequencing/RNAseq_Knockdown_Strains/` added: a Snakemake pipeline (salmon 1.10.0, `-l ISR
+  --validateMappings`, genome as decoy, one transcript per gene) and `Count_QC_and_Export.ipynb`. Ported from
+  `LiLab_Notebooks_wAgents` (`misc/2026-12-23_RNAseq_Analysis`; record in `README.md` there, decisions in
+  `BRIEF.md`). Committed 2026-12-25 (`4e877ec`). `samples.tsv` is force-added past the `*.tsv` rule of `.gitignore`.
+  The export notebook runs in the `rnaseq` environment (`repros/repro_rnaseq/`): the pipeline's pickles are numpy 2
+  and `crispri` cannot read them.
+- **Check against an earlier quantification:** the pipeline was run on the reads (15 Slurm jobs). Read pairs and
+  mapped pairs are identical in all 12 libraries; counts differ by at most 0.05 reads outside the rRNA genes and 8.6
+  reads within them. No call in the figure changes.
+- **Reads:** durable copy in `/n/groups/paulsson/de64/nanopore/dev_notebooks/2026-12-23_RNAseq_Knockdown_Strains/`
+  (`fastq/`, 24 files, 32.5 GB, md5-checked, and `reference/`), copied from standby.
+  The paths at the top of the `Snakefile` are the scratch copy the run used (purged 45 days after last access), as
+  in `Marker_Frequency_Analysis`. The run's `logs_slurm/` is not in the repo.
+- **Data:** `Data/RNAseq_Knockdown_Strains/` added to the group-folder `Data/` (2026-12-25):
+  `Final_RNAseq_Counts.pkl` and `Final_RNAseq_Mapping_Stats.pkl` from the pipeline, `RNAseq_Counts.csv` and
+  `RNAseq_Libraries.csv` from the export notebook.
+- **Figure:** `Figures/Figure_R1.ipynb` (provisional name). Reads the two CSVs, the genome and the lDE20 clustering
+  tables; outputs `2024-11-23_Figure_Notebooks/R1/Volcano_Plots.png` (R1A) and `Depletion_Bars.png` (R1B). The
+  notebook is written by `rnaseq_extraction/notebook/build_rnaseq_notebook.py` in the working folder.
+- **Analysis decisions (Daniel, 2026-12-25):** the control-noise threshold is taken over the 3,030 tested genes,
+  without the rRNA genes: 1.204 log2 (56.6 %); with them it was 1.262 (58.3 %). Targets the libraries do not
+  resolve are drawn as hatched bars, by a rule in the notebook (*yfaU*, *ykgE*, *yhcN*, *yejF* in DE919). The
+  per-class counts of depleted transcripts are no longer computed.
+- **Still to do:**
+  - Deposit the reads. The deposit sentence in `README.md` and `Sequencing/README.md` (PRJNA1205775) does not
+    cover them yet; check it once they are deposited.
+  - Rebuild the Data zip and the Zenodo parts: neither holds `Data/RNAseq_Knockdown_Strains/` (four files).
+  - Legend, Methods wording and final figure number. The Methods draft quotes 1.262 (58.3 %); the notebook gives
+    1.204 (56.6 %). The deferred wording items are in `BRIEF.md` of the working folder.
+  - `README.md`: figure list and the description of `Sequencing/`, once the figure has its number.
+  - Cluster names in the figure (Narrow I against II) to be checked when the pieces are assembled.
+- **Not checked:** Snakemake was not run from the repo location (the files are identical to those that ran); the
+  `rnaseq` environment was not rebuilt from the lockfile.
+
 ## lpxK and accA knockdown isolates added (code, tables and Figure FA1B)
 
 - **What (2026-12-20):** two runs of CRISPRi knockdown isolates in WT, ΔrelA and ΔrelA ΔspoT backgrounds: lpxK
