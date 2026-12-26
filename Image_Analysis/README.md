@@ -14,7 +14,7 @@ This folder contains notebooks for mother machine time-lapse image analysis acro
 - `lDE26/` — **HU-mCherry nucleoid-reporter CRISPRi library** selected strong sgRNA library enabling nucleoid phenotyping alongside standard growth/morphology.
 - `lDE28/` — Same HU-mCherry CRISPRi library in a **ΔrelA background** (SpoT intact) used to dissect RelA-independent regulation in translation/growth-law phenotypes.
 - `lDE30/` — Same HU-mCherry CRISPRi library in a **ΔrelA ΔspoT background** (no (p)ppGpp) used to test which scalings/phenotypes require (p)ppGpp.
-- `lDE31/` — **ZapA-sfGFP Z-ring-reporter CRISPRi library**: the `lDE26` sgRNA library (736 sgRNAs, 509 genes, with `NoTarget` controls; barcode table `../Sequencing/lDE26/lDE26_df.tsv`) in a ZapA-sfGFP, cytoplasmic-mKate2Hyb background (cells segmented on the red channel), imaged every 5 min for 10 h with dCas9 induced at 2 h. Notebooks follow `lDE26/` (no nucleoid steps). Barcode trenches are found on a projection of the FISH channels, which needs TrenchRipper ≥ 1.0.7.
+- `lDE31/` — **ZapA-sfGFP Z-ring-reporter CRISPRi library**: the `lDE26` sgRNA library (736 sgRNAs, 509 genes, with `NoTarget` controls; barcode table `../Sequencing/lDE26/lDE26_df.tsv`) in a ZapA-sfGFP, cytoplasmic-mKate2Hyb background (cells segmented on the red channel), imaged every 5 min for 10 h with dCas9 induced at 2 h. Notebooks follow `lDE26/`, with `1b_ZRing_Mapping.ipynb` (Z-ring detection and mapping to cells) in place of `1b_Nucleoid_Mapping.ipynb`. Barcode trenches are found on a projection of the FISH channels, which needs TrenchRipper ≥ 1.0.7.
 
 #### Strain Isolates
 
